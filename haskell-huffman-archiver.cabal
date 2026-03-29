@@ -1,0 +1,111 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.38.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           haskell-huffman-archiver
+version:        0.1.0.0
+description:    Huffman archiver
+homepage:       https://github.com/Alexdat2000/haskell-huffman-archiver#readme
+bug-reports:    https://github.com/Alexdat2000/haskell-huffman-archiver/issues
+author:         Alexey Datskovskiy
+maintainer:     alexdat2000@gmail.com
+copyright:      2026 Alexey Datskovskiy, all rights reserved
+license:        BSD-3-Clause
+build-type:     Simple
+extra-source-files:
+    README.md
+
+source-repository head
+  type: git
+  location: https://github.com/Alexdat2000/haskell-huffman-archiver
+
+library
+  exposed-modules:
+      Format
+      Compress
+      Decompress
+      Frequencies
+      HuffmanTree
+  other-modules:
+      Paths_haskell_huffman_archiver
+  autogen-modules:
+      Paths_haskell_huffman_archiver
+  hs-source-dirs:
+      src
+  default-extensions:
+      DerivingStrategies
+      ImportQualifiedPost
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      array
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+  default-language: Haskell2010
+
+executable archiver
+  main-is: Main.hs
+  other-modules:
+      Paths_haskell_huffman_archiver
+  autogen-modules:
+      Paths_haskell_huffman_archiver
+  hs-source-dirs:
+      app
+  default-extensions:
+      DerivingStrategies
+      ImportQualifiedPost
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      base >=4.7 && <5
+    , haskell-huffman-archiver
+    , optparse-applicative
+  default-language: Haskell2010
+
+test-suite archiver-test
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      Tests
+      Paths_haskell_huffman_archiver
+  autogen-modules:
+      Paths_haskell_huffman_archiver
+  hs-source-dirs:
+      test
+  default-extensions:
+      DerivingStrategies
+      ImportQualifiedPost
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      array
+    , base >=4.7 && <5
+    , bytestring
+    , filepath
+    , haskell-huffman-archiver
+    , tasty
+    , tasty-hunit
+    , temporary
+  default-language: Haskell2010
+
+benchmark archiver-bench
+  type: exitcode-stdio-1.0
+  main-is: Bench.hs
+  other-modules:
+      Paths_haskell_huffman_archiver
+  autogen-modules:
+      Paths_haskell_huffman_archiver
+  hs-source-dirs:
+      bench
+  default-extensions:
+      DerivingStrategies
+      ImportQualifiedPost
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -O2 -threaded -rtsopts
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , criterion
+    , filepath
+    , haskell-huffman-archiver
+    , temporary
+  default-language: Haskell2010
