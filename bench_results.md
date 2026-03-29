@@ -1,11 +1,13 @@
 # Compression ratios
 
+```
 uniform:  100000 B  →  13528 B  (14% of original)
 cyclic:  100000 B  →  101028 B  (101% of original)
 sparse:  100000 B  →  13528 B  (14% of original)
+```
 
 # Benching time
-
+```
 benchmarking compress/uniform         
 time                 14.29 ms   (12.78 ms .. 15.38 ms)
                      0.950 R²   (0.903 R² .. 0.979 R²)
@@ -47,3 +49,4 @@ time                 23.80 ms   (21.86 ms .. 26.01 ms)
 mean                 24.91 ms   (23.69 ms .. 27.99 ms)
 std dev              4.180 ms   (1.653 ms .. 7.536 ms)
 variance introduced by outliers: 67% (severely inflated)
+```
